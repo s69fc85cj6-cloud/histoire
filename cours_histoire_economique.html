@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Histoire Économique & Géopolitique — GESENT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --ink2: #2d2d4a;
+    --cream: #f5f2eb;
+    --cream2: #ede9df;
+    --gold: #c9962a;
+    --gold2: #e8b84b;
+    --teal: #1a6b6b;
+    --teal2: #238f8f;
+    --rust: #a83232;
+    --rust2: #c94040;
+    --slate: #3d4f6b;
+    --slate2: #506080;
+    --green: #2a6b3a;
+    --purple: #5a3a7a;
+    --border: rgba(26,26,46,0.12);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--ink);
+    display: flex; align-items: center; gap: 0;
+    padding: 0 2rem;
+    border-bottom: 2px solid var(--gold);
+    height: 56px;
+    overflow-x: auto;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--gold);
+    white-space: nowrap;
+    margin-right: 2rem;
+    font-style: italic;
+    letter-spacing: 0.02em;
+  }
+  .nav-links { display: flex; gap: 0; }
+  .nav-btn {
+    background: none; border: none; cursor: pointer;
+    color: rgba(255,255,255,0.55);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0 1rem;
+    height: 56px;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-btn:hover { color: #fff; }
+  .nav-btn.active { color: var(--gold2); border-bottom-color: var(--gold2); }
+
+  /* HERO */
+  .hero {
+    background: var(--ink);
+    padding: 120px 2rem 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(201,150,42,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 50%, rgba(26,107,107,0.08) 0%, transparent 60%);
+  }
+  .hero-kicker {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.15;
+    max-width: 780px;
+    margin: 0 auto 1.2rem;
+  }
+  .hero h1 em { color: var(--gold2); font-style: italic; }
+  .hero-sub {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.9rem;
+    max-width: 500px;
+    margin: 0 auto 2.5rem;
+  }
+
+  /* PART CARDS in hero */
+  .hero-parts {
+    display: flex; flex-wrap: wrap; gap: 0.6rem;
+    justify-content: center;
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .part-pill {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 4px;
+    padding: 0.4rem 1rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: rgba(255,255,255,0.6);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .part-pill:hover { background: rgba(255,255,255,0.12); color: #fff; }
+
+  /* TIMELINE */
+  #timeline-section {
+    padding: 5rem 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .section-header {
+    margin-bottom: 3rem;
+    display: flex; align-items: baseline; gap: 1rem;
+  }
+  .section-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--cream2);
+    line-height: 1;
+    flex-shrink: 0;
+    margin-right: 0.5rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 8px; top: 0; bottom: 0; width: 2px;
+    background: linear-gradient(to bottom, var(--gold), var(--teal), var(--rust), var(--purple), var(--slate));
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 1.5rem;
+    padding: 1.2rem 1.5rem;
+    background: #fff;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    transition: box-shadow 0.2s, transform 0.2s;
+    cursor: pointer;
+  }
+  .tl-item:hover { box-shadow: 0 6px 24px rgba(26,26,46,0.10); transform: translateX(4px); }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -2rem; top: 50%;
+    transform: translateY(-50%);
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 2px currentColor;
+  }
+  .tl-date {
+    font-size: 0.7rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+  .tl-title { font-weight: 500; font-size: 0.95rem; margin-bottom: 0.25rem; }
+  .tl-desc { font-size: 0.83rem; color: #555; line-height: 1.55; }
+  .tl-tag {
+    display: inline-block;
+    font-size: 0.65rem; font-weight: 500;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 0.15rem 0.6rem;
+    border-radius: 3px;
+    margin-bottom: 0.4rem;
+  }
+
+  /* Color themes per era */
+  .era-I    { --era-c: var(--gold);   color: var(--gold); }
+  .era-II   { --era-c: var(--rust);   color: var(--rust); }
+  .era-III  { --era-c: #8b3a3a;       color: #8b3a3a; }
+  .era-IV   { --era-c: var(--teal);   color: var(--teal); }
+  .era-V    { --era-c: var(--slate);  color: var(--slate); }
+  .era-VI   { --era-c: var(--purple); color: var(--purple); }
+  .tl-item::before { color: var(--era-c, var(--ink)); }
+  .tl-tag   { background: color-mix(in srgb, var(--era-c, var(--ink)) 12%, transparent); color: var(--era-c, var(--ink)); }
+
+  /* PARTIES */
+  .partie-section {
+    padding: 4rem 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+    border-top: 1px solid var(--border);
+  }
+  .partie-header {
+    display: grid; grid-template-columns: auto 1fr;
+    gap: 1.5rem; align-items: start;
+    margin-bottom: 2.5rem;
+  }
+  .partie-num-badge {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem; font-weight: 700; line-height: 1;
+    opacity: 0.15; user-select: none;
+  }
+  .partie-meta {}
+  .partie-label {
+    font-size: 0.68rem; font-weight: 500;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+  .partie-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 700; line-height: 1.2;
+  }
+  .partie-period {
+    font-size: 0.78rem; color: #777; margin-top: 0.3rem;
+    font-style: italic;
+  }
+
+  /* Chapter cards */
+  .chapters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .chap-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.4rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .chap-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--era-c, var(--ink));
+    transition: height 0.2s;
+  }
+  .chap-card:hover { box-shadow: 0 8px 28px rgba(26,26,46,0.10); transform: translateY(-2px); }
+  .chap-card:hover::before { height: 5px; }
+  .chap-num {
+    font-size: 0.65rem; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: #999; margin-bottom: 0.5rem;
+  }
+  .chap-title {
+    font-weight: 500; font-size: 0.95rem;
+    line-height: 1.4; margin-bottom: 0.7rem;
+  }
+  .chap-points { list-style: none; }
+  .chap-points li {
+    font-size: 0.8rem; color: #555;
+    padding: 0.18rem 0 0.18rem 1rem;
+    position: relative;
+    line-height: 1.4;
+  }
+  .chap-points li::before {
+    content: '→';
+    position: absolute; left: 0;
+    color: var(--era-c, var(--ink));
+    font-size: 0.7rem;
+    top: 0.22rem;
+  }
+
+  /* KEY CONCEPT CARDS */
+  .concepts-section {
+    background: var(--ink);
+    padding: 4rem 2rem;
+    margin: 3rem 0 0;
+  }
+  .concepts-inner { max-width: 1000px; margin: 0 auto; }
+  .concepts-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+  .concepts-sub { color: rgba(255,255,255,0.45); font-size: 0.85rem; margin-bottom: 2.5rem; }
+  .concepts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+  .concept-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .concept-card:hover { background: rgba(255,255,255,0.09); border-color: rgba(255,255,255,0.2); }
+  .concept-icon {
+    font-size: 1.3rem; margin-bottom: 0.6rem;
+  }
+  .concept-name {
+    font-weight: 500; font-size: 0.9rem;
+    color: #fff; margin-bottom: 0.4rem;
+  }
+  .concept-def {
+    font-size: 0.78rem; color: rgba(255,255,255,0.45);
+    line-height: 1.55;
+  }
+
+  /* CONNECTIONS MAP */
+  .connections-section {
+    padding: 4rem 2rem;
+    max-width: 1000px; margin: 0 auto;
+    border-top: 1px solid var(--border);
+  }
+  .conn-intro { font-size: 0.9rem; color: #555; max-width: 620px; margin-bottom: 2rem; line-height: 1.7; }
+
+  .conn-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .conn-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.4rem;
+  }
+  .conn-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 700;
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .conn-link {
+    display: flex; align-items: flex-start; gap: 0.6rem;
+    margin-bottom: 0.7rem;
+  }
+  .conn-arrow {
+    color: var(--gold); font-size: 0.9rem;
+    flex-shrink: 0; margin-top: 0.08rem;
+  }
+  .conn-text { font-size: 0.82rem; color: #444; line-height: 1.5; }
+  .conn-text strong { color: var(--ink); font-weight: 500; }
+
+  /* QUIZ SECTION */
+  .quiz-section {
+    background: var(--cream2);
+    padding: 4rem 2rem;
+  }
+  .quiz-inner { max-width: 700px; margin: 0 auto; }
+  .quiz-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; margin-bottom: 0.5rem;
+  }
+  .quiz-sub { color: #666; font-size: 0.85rem; margin-bottom: 2rem; }
+  .quiz-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 2rem;
+  }
+  .quiz-q { font-weight: 500; font-size: 1rem; margin-bottom: 1.2rem; line-height: 1.5; }
+  .quiz-options { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.2rem; }
+  .quiz-opt {
+    background: var(--cream);
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: left;
+    font-family: inherit;
+    color: var(--ink);
+  }
+  .quiz-opt:hover { border-color: var(--slate2); background: #fff; }
+  .quiz-opt.correct { background: #e8f5e9; border-color: #2e7d32; color: #1b5e20; }
+  .quiz-opt.wrong   { background: #ffebee; border-color: #c62828; color: #b71c1c; }
+  .quiz-feedback {
+    font-size: 0.85rem; line-height: 1.6;
+    padding: 0.9rem 1rem;
+    border-radius: 6px;
+    display: none;
+    margin-bottom: 1rem;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { background: #e8f5e9; color: #1b5e20; }
+  .quiz-feedback.ko { background: #ffebee; color: #b71c1c; }
+  .quiz-nav {
+    display: flex; gap: 0.7rem; align-items: center; justify-content: space-between;
+  }
+  .quiz-btn {
+    background: var(--ink); color: #fff;
+    border: none; border-radius: 5px;
+    padding: 0.6rem 1.4rem;
+    font-family: inherit; font-size: 0.82rem;
+    font-weight: 500; cursor: pointer;
+    transition: background 0.15s;
+    letter-spacing: 0.02em;
+  }
+  .quiz-btn:hover { background: var(--ink2); }
+  .quiz-btn:disabled { background: #bbb; cursor: default; }
+  .quiz-progress { font-size: 0.78rem; color: #888; }
+  .quiz-score {
+    text-align: center;
+    padding: 2rem;
+    display: none;
+  }
+  .quiz-score.show { display: block; }
+  .quiz-score-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem; font-weight: 700;
+    color: var(--teal);
+  }
+  .quiz-score-label { color: #666; margin-top: 0.4rem; font-size: 0.9rem; }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(10,10,20,0.7);
+    display: flex; align-items: center; justify-content: center;
+    padding: 1rem;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal {
+    background: #fff;
+    border-radius: 12px;
+    max-width: 600px; width: 100%;
+    max-height: 85vh; overflow-y: auto;
+    padding: 2rem;
+    transform: translateY(20px);
+    transition: transform 0.2s;
+    position: relative;
+  }
+  .modal-overlay.open .modal { transform: translateY(0); }
+  .modal-close {
+    position: absolute; top: 1rem; right: 1rem;
+    background: none; border: none; cursor: pointer;
+    font-size: 1.3rem; color: #999; line-height: 1;
+  }
+  .modal-close:hover { color: var(--ink); }
+  .modal-tag {
+    font-size: 0.65rem; letter-spacing: 0.12em;
+    text-transform: uppercase; font-weight: 500;
+    padding: 0.2rem 0.7rem;
+    border-radius: 3px;
+    display: inline-block; margin-bottom: 0.8rem;
+  }
+  .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 700;
+    margin-bottom: 1rem; line-height: 1.3;
+  }
+  .modal-body { font-size: 0.88rem; line-height: 1.75; color: #333; }
+  .modal-body h4 {
+    font-weight: 500; font-size: 0.82rem;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    color: #888; margin: 1.2rem 0 0.5rem;
+  }
+  .modal-body ul { padding-left: 1.2rem; }
+  .modal-body ul li { margin-bottom: 0.3rem; }
+  .modal-body strong { font-weight: 500; color: var(--ink); }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink2);
+    padding: 2rem;
+    text-align: center;
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.35);
+  }
+  footer a { color: var(--gold); text-decoration: none; }
+
+  /* SCROLL HIDDEN */
+  .hidden-section { display: none; }
+  .hidden-section.visible { display: block; }
+
+  @media (max-width: 600px) {
+    .conn-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 1.9rem; }
+    .partie-header { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">GESENT</span>
+  <div class="nav-links">
+    <button class="nav-btn active" onclick="showTab('timeline')">Chronologie</button>
+    <button class="nav-btn" onclick="showTab('parties')">Les parties</button>
+    <button class="nav-btn" onclick="showTab('concepts')">Concepts clés</button>
+    <button class="nav-btn" onclick="showTab('connexions')">Connexions</button>
+    <button class="nav-btn" onclick="showTab('quiz')">Quiz</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <p class="hero-kicker">ICHEC · 11UEC20-A · Aurélien Goutsmedt</p>
+  <h1>Histoire économique &amp;<br><em>enjeux géopolitiques</em> contemporains</h1>
+  <p class="hero-sub">Du capitalisme marchand au capitalisme de la finitude — XVe siècle à 2026</p>
+  <div class="hero-parts">
+    <button class="part-pill" onclick="showTab('parties');scrollToPartie('I')">I · Naissance du capitalisme</button>
+    <button class="part-pill" onclick="showTab('parties');scrollToPartie('II')">II · Domination occidentale</button>
+    <button class="part-pill" onclick="showTab('parties');scrollToPartie('III')">III · Grandes crises</button>
+    <button class="part-pill" onclick="showTab('parties');scrollToPartie('IV')">IV · Après-guerre</button>
+    <button class="part-pill" onclick="showTab('parties');scrollToPartie('V')">V · Stagflation</button>
+    <button class="part-pill" onclick="showTab('parties');scrollToPartie('VI')">VI · Géoéconomie</button>
+  </div>
+</div>
+
+<!-- ===== CHRONOLOGIE ===== -->
+<div id="tab-timeline">
+<section id="timeline-section">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <div>
+      <h2 class="section-title">Chronologie des grandes ruptures</h2>
+      <p style="font-size:0.83rem;color:#777;margin-top:0.3rem;">Cliquez sur un événement pour en savoir plus</p>
+    </div>
+  </div>
+  <div class="timeline" id="timeline-container"></div>
+</section>
+</div>
+
+<!-- ===== PARTIES ===== -->
+<div id="tab-parties" class="hidden-section">
+<div id="partie-I" class="partie-section era-I">
+  <div class="partie-header">
+    <div class="partie-num-badge">I</div>
+    <div class="partie-meta">
+      <p class="partie-label" style="color:var(--gold)">Partie I</p>
+      <h2 class="partie-title">La naissance du capitalisme</h2>
+      <p class="partie-period">XVe – XVIIIe siècle</p>
+    </div>
+  </div>
+  <div class="chapters-grid">
+    <div class="chap-card era-I" onclick="openModal('cap')">
+      <p class="chap-num">Chapitre 1-3</p>
+      <p class="chap-title">Les origines du capitalisme marchand</p>
+      <ul class="chap-points">
+        <li>Grandes découvertes et commerce triangulaire</li>
+        <li>Révolution commerciale et premières bourses</li>
+        <li>Mercantilisme et accumulation de métaux précieux</li>
+        <li>Naissance des compagnies à charte (VOC, EIC)</li>
+      </ul>
+    </div>
+    <div class="chap-card era-I" onclick="openModal('adam')">
+      <p class="chap-num">Pensée économique</p>
+      <p class="chap-title">Adam Smith et la naissance de l'économie politique</p>
+      <ul class="chap-points">
+        <li>Critique du mercantilisme</li>
+        <li>Division du travail et productivité</li>
+        <li>La «main invisible» du marché</li>
+        <li>Contexte : Révolution industrielle naissante</li>
+      </ul>
+    </div>
+    <div class="chap-card era-I" onclick="openModal('west')">
+      <p class="chap-num">Géopolitique</p>
+      <p class="chap-title">Westphalie et la naissance du système international</p>
+      <ul class="chap-points">
+        <li>Paix de Westphalie (1648) : souveraineté des États</li>
+        <li>Émergence du droit international</li>
+        <li>Équilibres des puissances en Europe</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div id="partie-II" class="partie-section era-II">
+  <div class="partie-header">
+    <div class="partie-num-badge">II</div>
+    <div class="partie-meta">
+      <p class="partie-label" style="color:var(--rust)">Partie II</p>
+      <h2 class="partie-title">La domination occidentale</h2>
+      <p class="partie-period">XIXe siècle</p>
+    </div>
+  </div>
+  <div class="chapters-grid">
+    <div class="chap-card era-II" onclick="openModal('ri')">
+      <p class="chap-num">Chapitre 4-5</p>
+      <p class="chap-title">Révolution industrielle et hégémonie britannique</p>
+      <ul class="chap-points">
+        <li>Machine à vapeur, textile, sidérurgie</li>
+        <li>Libre-échange et Corn Laws (1846)</li>
+        <li>Étalon-or et Pax Britannica</li>
+        <li>Congrès de Vienne (1815)</li>
+      </ul>
+    </div>
+    <div class="chap-card era-II" onclick="openModal('col')">
+      <p class="chap-num">Chapitre 6</p>
+      <p class="chap-title">Colonialisme et division internationale du travail</p>
+      <ul class="chap-points">
+        <li>Partage de l'Afrique (Conférence de Berlin 1884)</li>
+        <li>Extraction des ressources et marchés captifs</li>
+        <li>Inégalités Nord-Sud structurelles</li>
+      </ul>
+    </div>
+    <div class="chap-card era-II" onclick="openModal('marx')">
+      <p class="chap-num">Pensée économique</p>
+      <p class="chap-title">Marx et la critique du capitalisme industriel</p>
+      <ul class="chap-points">
+        <li>Manifeste communiste (1848)</li>
+        <li>Plus-value et exploitation du travail</li>
+        <li>Contradictions internes du capitalisme</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div id="partie-III" class="partie-section era-III" style="--era-c:#8b3a3a">
+  <div class="partie-header">
+    <div class="partie-num-badge">III</div>
+    <div class="partie-meta">
+      <p class="partie-label" style="color:#8b3a3a">Partie III</p>
+      <h2 class="partie-title">Les grandes crises géopolitiques et économiques</h2>
+      <p class="partie-period">Premier XXe siècle · 1900–1945</p>
+    </div>
+  </div>
+  <div class="chapters-grid">
+    <div class="chap-card era-III" onclick="openModal('ww1')">
+      <p class="chap-num">Chapitre 7-8</p>
+      <p class="chap-title">Première Guerre mondiale et ses conséquences</p>
+      <ul class="chap-points">
+        <li>Concurrence impérialiste et course aux armements</li>
+        <li>Traité de Versailles (1919) : réparations et humiliation</li>
+        <li>Hyperinflation allemande (1923)</li>
+        <li>Instabilité de l'entre-deux-guerres</li>
+      </ul>
+    </div>
+    <div class="chap-card era-III" onclick="openModal('dep')">
+      <p class="chap-num">Chapitre 9</p>
+      <p class="chap-title">Grande Dépression et keynésianisme</p>
+      <ul class="chap-points">
+        <li>Krach boursier de 1929</li>
+        <li>Propagation mondiale via l'étalon-or</li>
+        <li>New Deal de Roosevelt</li>
+        <li>Keynes : rôle de la demande effective</li>
+      </ul>
+    </div>
+    <div class="chap-card era-III" onclick="openModal('ww2')">
+      <p class="chap-num">Chapitre 10-11</p>
+      <p class="chap-title">Deuxième Guerre mondiale</p>
+      <ul class="chap-points">
+        <li>37–44 millions de morts</li>
+        <li>Montée des totalitarismes (nazisme, fascisme)</li>
+        <li>Conférence de Yalta et nouveau partage du monde</li>
+        <li>Émergence des États-Unis comme superpuissance</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div id="partie-IV" class="partie-section era-IV">
+  <div class="partie-header">
+    <div class="partie-num-badge">IV</div>
+    <div class="partie-meta">
+      <p class="partie-label" style="color:var(--teal)">Partie IV</p>
+      <h2 class="partie-title">L'après-guerre et les Trente Glorieuses</h2>
+      <p class="partie-period">1944 – début des années 1970</p>
+    </div>
+  </div>
+  <div class="chapters-grid">
+    <div class="chap-card era-IV" onclick="openModal('bw')">
+      <p class="chap-num">Chapitre 12</p>
+      <p class="chap-title">Le «libéralisme intégré» et Bretton Woods</p>
+      <ul class="chap-points">
+        <li>Accords de Bretton Woods (juillet 1944)</li>
+        <li>Taux de change fixes arrimés au dollar</li>
+        <li>FMI, Banque mondiale, GATT (1947)</li>
+        <li>Plan Marshall (1947) : 13 milliards $</li>
+        <li>Triangle d'incompatibilité de Mundell</li>
+        <li>Contrôle des capitaux comme orthodoxie (Keynes)</li>
+      </ul>
+    </div>
+    <div class="chap-card era-IV" onclick="openModal('tg')">
+      <p class="chap-num">Chapitre 13</p>
+      <p class="chap-title">Une croissance économique exceptionnelle</p>
+      <ul class="chap-points">
+        <li>PIB français ×3,7 entre 1945 et 1973</li>
+        <li>Baby-boom et croissance extensive</li>
+        <li>Double rattrapage (temps + espace)</li>
+        <li>Welfare state : Beveridge, sécurité sociale</li>
+        <li>Les 3 mondes de l'État-providence (Esping-Andersen)</li>
+        <li>Club de Rome et limites de la croissance (1968)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div id="partie-V" class="partie-section era-V">
+  <div class="partie-header">
+    <div class="partie-num-badge">V</div>
+    <div class="partie-meta">
+      <p class="partie-label" style="color:var(--slate)">Partie V</p>
+      <h2 class="partie-title">La stagflation et la crise des années 1970</h2>
+      <p class="partie-period">Années 1970 – début 1980</p>
+    </div>
+  </div>
+  <div class="chapters-grid">
+    <div class="chap-card era-V" onclick="openModal('stag')">
+      <p class="chap-num">Chapitre 14-16</p>
+      <p class="chap-title">Causes et conséquences de la stagflation</p>
+      <ul class="chap-points">
+        <li>Fin de Bretton Woods : Nixon shock (1971)</li>
+        <li>Choc pétrolier (1973) : quadruplement du prix</li>
+        <li>2e choc pétrolier (1979) : Révolution iranienne</li>
+        <li>Stagflation = inflation + chômage simultanés</li>
+        <li>Échec de la courbe de Phillips keynésienne</li>
+        <li>Monétarisme de Friedman, Volcker (taux à 20%)</li>
+        <li>Thatcherisme / Reaganisme : dérégulation</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div id="partie-VI" class="partie-section era-VI" style="--era-c:var(--purple)">
+  <div class="partie-header">
+    <div class="partie-num-badge">VI</div>
+    <div class="partie-meta">
+      <p class="partie-label" style="color:var(--purple)">Partie VI</p>
+      <h2 class="partie-title">Géoéconomie et affrontements hégémoniques</h2>
+      <p class="partie-period">1985 – 2026</p>
+    </div>
+  </div>
+  <div class="chapters-grid">
+    <div class="chap-card era-VI" onclick="openModal('cw')">
+      <p class="chap-num">Chapitre 17</p>
+      <p class="chap-title">Impérialisme économique et Sud global</p>
+      <ul class="chap-points">
+        <li>Consensus de Washington : libéralisation, privatisation</li>
+        <li>Conditionnalité du FMI et ajustements structurels</li>
+        <li>Crises financières : Mexique (1994), Asie (1997), Russie (1998)</li>
+        <li>Émergence de la Chine : libéralisation sous Deng Xiaoping</li>
+        <li>Adhésion à l'OMC (2001) + chaînes globales de valeur</li>
+        <li>Transition russe : dissolution URSS (1991), oligarques, petrostate</li>
+        <li>BRICS, Belt &amp; Road Initiative (2013), NDB (2014)</li>
+      </ul>
+    </div>
+    <div class="chap-card era-VI" onclick="openModal('fin')">
+      <p class="chap-num">Chapitre 18</p>
+      <p class="chap-title">La financiarisation de l'économie mondiale</p>
+      <ul class="chap-points">
+        <li>Définition : profits issus de la finance, pas de la production</li>
+        <li>Investisseurs institutionnels : fonds de pension, assurances, ETF</li>
+        <li>Marchandisation de la dette d'État (safe asset)</li>
+        <li>Shadow banking : titrisation, repos, SPV</li>
+        <li>Consensus de Wall Street : derisking, blended finance</li>
+      </ul>
+    </div>
+    <div class="chap-card era-VI" onclick="openModal('ener')">
+      <p class="chap-num">Chapitre 19</p>
+      <p class="chap-title">Géoéconomie de l'énergie</p>
+      <ul class="chap-points">
+        <li>Retour des US comme 1er producteur mondial (pétrole de schiste, 2015)</li>
+        <li>Gaz : gazoduc vs GNL — dépendance européenne à la Russie</li>
+        <li>Guerre en Ukraine (2022) : RePlowerEU, sanctions</li>
+        <li>Transition énergétique : European Green Deal, retard européen</li>
+        <li>Métaux rares : «extractivisme vert», terres rares chinoises</li>
+      </ul>
+    </div>
+    <div class="chap-card era-VI" onclick="openModal('iran')">
+      <p class="chap-num">Chapitre 20</p>
+      <p class="chap-title">La guerre en Iran et ses conséquences</p>
+      <ul class="chap-points">
+        <li>Détroit d'Ormuz : 11 millions de barils/jour en moins</li>
+        <li>Risque de stagflation : chocs pétrolier + engrais + gaz</li>
+        <li>Sellers' inflation (Weber et al. 2025)</li>
+        <li>Effets distributifs : Asie et Afrique les plus vulnérables</li>
+        <li>Russie : position géopolitique renforcée</li>
+      </ul>
+    </div>
+    <div class="chap-card era-VI" onclick="openModal('heg')">
+      <p class="chap-num">Chapitre 21</p>
+      <p class="chap-title">L'hégémonie contestée des États-Unis</p>
+      <ul class="chap-points">
+        <li>China Shock : désindustrialisation USA/Europe post-2001</li>
+        <li>Chip War : semi-conducteurs, TSMC, NVIDIA, CHIPS Act</li>
+        <li>Trump 2.0 : guerre commerciale, «Liberation Day» (2 avr. 2025)</li>
+        <li>Dollar comme monnaie de réserve internationale (rôle de la Fed)</li>
+        <li>Renminbi : concurrence limitée par le contrôle des capitaux</li>
+        <li>Euro : vers une fragmentation du SMI ?</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ===== CONCEPTS CLÉS ===== -->
+<div id="tab-concepts" class="hidden-section">
+<div class="concepts-section" style="margin:0">
+  <div class="concepts-inner">
+    <h2 class="concepts-title">Concepts clés du cours</h2>
+    <p class="concepts-sub">Les notions fondamentales à maîtriser pour l'examen — cliquez pour la définition</p>
+    <div class="concepts-grid" id="concepts-grid"></div>
+  </div>
+</div>
+</div>
+
+<!-- ===== CONNEXIONS ===== -->
+<div id="tab-connexions" class="hidden-section">
+<section class="connections-section">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <div>
+      <h2 class="section-title">Les grandes connexions conceptuelles</h2>
+    </div>
+  </div>
+  <p class="conn-intro">Le cours repose sur un fil rouge : <strong>les phénomènes économiques et géopolitiques sont inextricablement liés</strong>. Voici les grandes articulations entre les parties.</p>
+  <div class="conn-grid" id="connections-grid"></div>
+</section>
+</div>
+
+<!-- ===== QUIZ ===== -->
+<div id="tab-quiz" class="hidden-section">
+<div class="quiz-section">
+  <div class="quiz-inner">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <div>
+        <h2 class="quiz-title">Quiz de révision</h2>
+        <p class="quiz-sub">Testez vos connaissances sur l'ensemble du cours</p>
+      </div>
+    </div>
+    <div class="quiz-card">
+      <div id="quiz-main">
+        <p class="quiz-q" id="q-text"></p>
+        <div class="quiz-options" id="q-opts"></div>
+        <div class="quiz-feedback" id="q-feedback"></div>
+        <div class="quiz-nav">
+          <span class="quiz-progress" id="q-progress"></span>
+          <button class="quiz-btn" id="q-next" onclick="nextQ()" disabled>Question suivante →</button>
+        </div>
+      </div>
+      <div class="quiz-score" id="quiz-score">
+        <div class="quiz-score-num" id="score-num"></div>
+        <p class="quiz-score-label" id="score-label"></p>
+        <button class="quiz-btn" style="margin-top:1.5rem" onclick="restartQuiz()">Recommencer</button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModalIfBg(event)">
+  <div class="modal" id="modal-content">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <span class="modal-tag" id="modal-tag"></span>
+    <h3 class="modal-title" id="modal-title"></h3>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<footer>
+  <p>GESENT · 11UEC20-A · ICHEC Brussels Management School · Aurélien Goutsmedt · 
+  <a href="mailto:aurelien.goutsmedt@ichec.be">aurelien.goutsmedt@ichec.be</a></p>
+  <p style="margin-top:0.4rem">Site de révision interactif — tous les contenus sont issus des slides du cours</p>
+</footer>
+
+<script>
+// ===================== DATA =====================
+
+const tlData = [
+  {date:"1492", title:"Découverte des Amériques", era:"I", tag:"Rupture", desc:"Colomb atteint l'Amérique, ouvrant la voie à la colonisation européenne et au commerce triangulaire. Afflux d'or et d'argent vers l'Europe → premières dynamiques capitalistes.", body:`<h4>Importance économique</h4><p>L'afflux de métaux précieux d'Amérique alimente l'accumulation du capital en Europe et renforce les économies marchandes. C'est le début du capitalisme marchand et de la première mondialisation.</p><h4>Liens avec d'autres thèmes</h4><ul><li>Naissance du mercantilisme : accumulation d'or comme richesse nationale</li><li>Prémices du commerce triangulaire et de l'esclavage</li><li>Premières compagnies à charte (VOC néerlandaise, 1602)</li></ul>`},
+  {date:"1648", title:"Paix de Westphalie", era:"I", tag:"Accord", desc:"Traité fondateur du système international moderne : souveraineté des États-nations, non-ingérence, équilibre des puissances.", body:`<h4>Importance géopolitique</h4><p>La paix de Westphalie met fin à la guerre de Trente Ans et pose les bases du droit international. Elle institutionnalise la souveraineté nationale, concept central jusqu'à aujourd'hui.</p><h4>Lien avec le cours</h4><ul><li>Fondation conceptuelle pour comprendre l'ONU (1945) et le multilatéralisme</li><li>Tension permanente entre souveraineté et interdépendance économique</li></ul>`},
+  {date:"1776", title:"La Richesse des Nations — Adam Smith", era:"I", tag:"Pensée", desc:"Smith critique le mercantilisme et pose les bases du libéralisme économique : division du travail, libre-échange, \"main invisible\".", body:`<h4>Apport théorique</h4><p>Adam Smith fonde l'économie politique classique. Il montre que la spécialisation et la division du travail augmentent la productivité, et que le marché libre coordonne les intérêts individuels vers le bien collectif.</p><h4>Contexte</h4><ul><li>Début de la Révolution industrielle en Angleterre</li><li>Critique directe des politiques mercantilistes</li><li>Justification théorique du libre-échange au XIXe siècle</li></ul>`},
+  {date:"1815", title:"Congrès de Vienne", era:"II", tag:"Accord", desc:"Réorganisation de l'Europe après Napoléon. Instaure l'équilibre des puissances et la \"Pax Britannica\".", body:`<h4>Résultats</h4><p>Le Congrès de Vienne redessine la carte de l'Europe et instaure un concert des puissances (Grande-Bretagne, Autriche, Russie, Prusse) visant à prévenir toute hégémonie. L'ordre de Vienne durera jusqu'en 1914.</p><h4>Hégémonie britannique</h4><ul><li>La Grande-Bretagne domine les mers et le commerce mondial</li><li>Étalon-or et libre-échange : instruments de la puissance britannique</li></ul>`},
+  {date:"1848", title:"Manifeste communiste — Marx et Engels", era:"II", tag:"Pensée", desc:"Critique radicale du capitalisme industriel : plus-value, aliénation, contradictions du capital, lutte des classes.", body:`<h4>Contribution théorique</h4><p>Marx analyse le capitalisme industriel comme un système fondé sur l'exploitation du travail. Il prédit ses contradictions internes (surproduction, crises) et sa tendance à l'accumulation et à la concentration du capital.</p><h4>Pertinence pour le cours</h4><ul><li>Outil pour analyser les inégalités (courbe en éléphant de Milanovic)</li><li>Contexte des révolutions de 1848 : pression sur les États à réformer</li><li>Préfigure les débats sur la redistribution (Welfare State)</li></ul>`},
+  {date:"1884", title:"Conférence de Berlin — partage de l'Afrique", era:"II", tag:"Rupture", desc:"14 puissances européennes se partagent l'Afrique. Apogée du colonialisme et de l'impérialisme occidental.", body:`<h4>Conséquences économiques</h4><p>La conférence de Berlin institutionnalise la colonisation de l'Afrique. Elle crée une division internationale du travail : les colonies fournissent matières premières et marchés, les métropoles exportent des produits manufacturés.</p><h4>Héritage</h4><ul><li>Structures d'inégalités Nord-Sud durables</li><li>Frontières artificielles sources de conflits ultérieurs</li><li>Prémices du débat sur le développement</li></ul>`},
+  {date:"1914–1918", title:"Première Guerre mondiale", era:"III", tag:"Conflit", desc:"37 millions de morts, effondrement de l'étalon-or, dette massives. Le Traité de Versailles prépare les conditions de la Seconde Guerre.", body:`<h4>Conséquences économiques</h4><p>La guerre déstabilise l'étalon-or, crée des dettes colossales et déclenche l'hyperinflation allemande (1923). Le traité de Versailles impose des réparations humiliantes à l'Allemagne, alimentant le nationalisme.</p><h4>Liens avec les crises suivantes</h4><ul><li>Instabilité financière des années 1920</li><li>Conditions de la Grande Dépression (1929)</li><li>Montée du nazisme et fascisme</li></ul>`},
+  {date:"1929", title:"Grande Dépression", era:"III", tag:"Crise", desc:"Krach boursier de Wall Street puis propagation mondiale via l'étalon-or. Taux de chômage atteignant 25% aux États-Unis.", body:`<h4>Mécanismes</h4><p>Le krach boursier d'octobre 1929 déclenche une crise bancaire puis une dépression mondiale propagée par l'étalon-or. Les pays qui abandonnent l'or récupèrent plus vite. Le protectionnisme se généralise (Smoot-Hawley).</p><h4>Réponses théoriques</h4><ul><li>Keynes : la demande effective doit être soutenue par l'État</li><li>New Deal de Roosevelt</li><li>Préfigure les accords de Bretton Woods</li></ul>`},
+  {date:"1944", title:"Accords de Bretton Woods", era:"IV", tag:"Accord", desc:"44 nations créent le nouveau système monétaire international : taux fixes, FMI, Banque mondiale. Libéralisme intégré (Ruggie).", body:`<h4>Contenu des accords</h4><p>Les accords établissent un système de taux de change fixes arrimés au dollar (lui-même convertible en or à 35$/once). Ils créent le FMI (stabilisation) et la Banque mondiale (développement).</p><h4>Le «libéralisme intégré»</h4><ul><li>Troisième voie entre laissez-faire et protectionnisme</li><li>Liberté du commerce des biens + contrôle des capitaux</li><li>Autonomie des politiques macroéconomiques nationales</li><li>Triangle d'incompatibilité de Mundell : option (a)</li></ul>`},
+  {date:"1945", title:"ONU, fin de WW2", era:"IV", tag:"Institution", desc:"Création de l'ONU (Conférence de San Francisco). Division de l'Allemagne. Début de la Guerre froide et de l'hégémonie américaine.", body:`<h4>Nouvelles institutions</h4><p>L'ONU succède à la SDN avec 3 organes principaux. Le Conseil de sécurité donne un droit de veto aux 5 puissances victorieuses (US, URSS, Chine, UK, France).</p><h4>Contexte géopolitique</h4><ul><li>37–44 millions de morts, destructions massives</li><li>Conférence de Yalta : partage du monde</li><li>Doctrine Truman : endiguement du communisme</li><li>Plan Marshall (1947) : 13 milliards $ pour l'Europe</li></ul>`},
+  {date:"1947", title:"Plan Marshall & GATT", era:"IV", tag:"Accord", desc:"Plan Marshall : 13 mds $ pour reconstruire l'Europe occidentale. GATT : promotion du libre-échange par cycles de négociation.", body:`<h4>Plan Marshall</h4><p>Double motivation : endiguer le communisme et créer des marchés pour les exportations américaines. Bénéficiaires principaux : UK, France, Italie, Allemagne de l'Ouest.</p><h4>GATT (1947)</h4><ul><li>Réduction progressive des barrières douanières</li><li>Succession de cycles de négociations</li><li>Remplacé par l'OMC en 1994</li></ul>`},
+  {date:"1968", title:"Club de Rome — Limites de la Croissance", era:"IV", tag:"Rupture", desc:"Première modélisation informatique des ressources planétaires. Thèse : effondrement inévitable avec croissance exponentielle sur planète finie.", body:`<h4>Apport du Club de Rome</h4><p>Le rapport Meadows (1972) utilise la modélisation informatique pour simuler l'interaction entre population, ressources, pollution et économie. Il conclut à l'impossibilité d'une croissance infinie.</p><h4>Pertinence contemporaine</h4><ul><li>Préfigure le débat sur la transition écologique</li><li>Lien avec les «pressions multiples sur la planète» (Steffen 2005)</li><li>Tensions entre croissance et soutenabilité dans la Partie VI</li></ul>`},
+  {date:"1971–1973", title:"Fin de Bretton Woods & Chocs pétroliers", era:"V", tag:"Crise", desc:"Nixon suspend la convertibilité or-dollar (1971). Choc pétrolier de 1973 : prix quadruplé. Émergence de la stagflation.", body:`<h4>Nixon shock (1971)</h4><p>Les États-Unis, affaiblis par le financement de la guerre du Vietnam et des dépenses sociales, suspendent la convertibilité or-dollar. Les taux de change fixes s'effondrent en 1973.</p><h4>Choc pétrolier (1973)</h4><ul><li>Embargo arabes après guerre du Kippour</li><li>Prix du pétrole ×4 en quelques mois</li><li>Stagflation : inflation + chômage simultanés</li><li>Échec de la courbe de Phillips keynésienne</li></ul>`},
+  {date:"1980s", title:"Consensus de Washington", era:"VI", tag:"Rupture", desc:"Le FMI et la Banque mondiale imposent libéralisation, privatisation et dérégulation aux pays en développement en échange de prêts.", body:`<h4>Contenu du consensus</h4><p>Dix mesures de politique économique promu par le FMI et la Banque mondiale : discipline budgétaire, libéralisation des importations et des IDE, privatisation, dérégulation des marchés...</p><h4>Conséquences</h4><ul><li>Crises financières dans les années 1990 (Mexique, Asie, Russie)</li><li>Rejet progressif par l'Amérique Latine et l'Asie</li><li>Émergence de la Chine comme alternative de financement</li><li>BRICS et Nouvelle Banque de Développement (2014)</li></ul>`},
+  {date:"1991", title:"Dissolution de l'URSS", era:"VI", tag:"Rupture", desc:"La Fédération de Russie naît. Thérapie de choc imposée par le FMI : libéralisation brutale → crise, oligarques, défaut de 1998.", body:`<h4>Transition russe</h4><p>La dissolution de l'URSS s'accompagne d'une libéralisation brutale des prix et d'une privatisation des entreprises publiques capturées par une élite politique, donnant naissance aux «oligarques».</p><h4>Du soviétisme au petrostate</h4><ul><li>Renationalisation des actifs énergétiques sous Poutine (2000)</li><li>Explosion des prix pétroliers à partir de 2003</li><li>Extension des gazoducs vers l'Europe puis diversification vers Chine/Inde</li></ul>`},
+  {date:"2001", title:"Chine à l'OMC — China Shock", era:"VI", tag:"Rupture", desc:"L'adhésion de la Chine à l'OMC déclenche le «China Shock» : désindustrialisation massive en Occident, montée des inégalités régionales.", body:`<h4>Émergence de la Chine</h4><p>Après la libéralisation sous Deng Xiaoping et l'afflux d'IDE américains depuis 1990, la Chine intègre l'OMC en 2001. Ses exportations à bas coût provoquent des fermetures d'usines en Europe et aux États-Unis.</p><h4>Modèle économique chinois</h4><ul><li>Fort investissement au détriment de la consommation domestique</li><li>Intégration aux chaînes globales de valeur</li><li>Développement technologique (5G, semi-conducteurs)</li><li>Belt and Road Initiative (2013)</li></ul>`},
+  {date:"2022", title:"Guerre en Ukraine & crise énergétique", era:"VI", tag:"Conflit", desc:"Invasion russe de l'Ukraine. L'Europe doit réduire sa dépendance au gaz russe (RePlowerEU). Risques de stagflation.", body:`<h4>Géopolitique de l'énergie</h4><p>La dépendance énergétique européenne au gaz russe, construite depuis les années 1980 (gazoduc trans-sibérien), se révèle être un levier de pression géopolitique majeur.</p><h4>Réponse européenne</h4><ul><li>RePlowerEU (2022) : fin des importations de gaz russe avant 2027</li><li>Diversification vers le GNL américain et norvégien</li><li>Accélération de la transition énergétique</li><li>Métaux rares : tension sur la chaîne d'approvisionnement</li></ul>`},
+  {date:"2025", title:"Guerre commerciale Trump 2.0", era:"VI", tag:"Rupture", desc:"\"Liberation Day\" (2 avril 2025) : tarifs généralisés sur les importations. Chine réplique à 125%. Escalade et dé-dollarisation partielle.", body:`<h4>Motivations</h4><p>Plusieurs objectifs : gagner en pouvoir de négociation, réindustrialiser les États-Unis, affaiblir la Chine et fragmenter le multilatéralisme.</p><h4>Conséquences</h4><ul><li>Commerce bilatéral US-Chine : 22% (2018) → 4% (2026)</li><li>Montée des taux des bons du Trésor = vente du safe asset</li><li>Risque de dé-dollarisation et perte de crédibilité internationale</li><li>Tarifs jugés illégaux par la Cour Suprême (février 2026)</li><li>Vers une fragmentation du SMI ? Rôle de l'euro ?</li></ul>`},
+];
+
+const conceptsData = [
+  {icon:"⚖️", name:"Triangle d'incompatibilité de Mundell", def:"On ne peut pas avoir simultanément : taux de change fixe, politique monétaire indépendante, et libre circulation des capitaux. Il faut choisir 2 sur 3.", body:`<h4>Les trois options</h4><ul><li><strong>Option (a) — Bretton Woods</strong> : taux fixe + politique monétaire autonome + contrôle des capitaux</li><li><strong>Option (b) — Étalon-or / Zone euro</strong> : taux fixe + libre circulation + pas de politique monétaire indépendante</li><li><strong>Option (c) — SMI actuel</strong> : politique monétaire autonome + libre circulation + taux flottants</li></ul>`},
+  {icon:"🏦", name:"Libéralisme intégré (Ruggie 1982)", def:"Troisième voie entre laissez-faire et protectionnisme : liberté des échanges commerciaux + contrôle des capitaux + autonomie des politiques nationales.", body:`<h4>Contexte</h4><p>Concept développé par John Gerard Ruggie pour décrire l'ordre économique international de Bretton Woods (1944-1971). Il repose sur un compromis : libéraliser le commerce des biens tout en maintenant le contrôle sur les flux financiers afin de préserver l'autonomie des politiques keynésiennes.</p><h4>Rupture</h4><p>Ce consensus s'effondre avec la fin de Bretton Woods (1971) et la montée du néolibéralisme dans les années 1980.</p>`},
+  {icon:"📉", name:"Stagflation", def:"Combinaison inédite de stagnation économique (voire récession) + inflation élevée + chômage croissant. Invalide la courbe de Phillips keynésienne.", body:`<h4>Pourquoi c'est théoriquement surprenant</h4><p>La courbe de Phillips (pilier du keynésianisme) supposait un arbitrage stable : plus de chômage → moins d'inflation, et vice versa. La stagflation des années 1970 montre que les deux peuvent augmenter simultanément, invalidant cet outil politique.</p><h4>Causes</h4><ul><li>Fin de Bretton Woods (1971) : instabilité monétaire</li><li>Choc pétrolier (1973) : hausse des coûts de production</li><li>Fin du modèle fordiste : baisse de productivité</li></ul>`},
+  {icon:"🌍", name:"Consensus de Washington", def:"Ensemble de politiques économiques libérales (privatisation, dérégulation, ouverture) imposées par le FMI/BM aux pays en développement comme condition d'emprunt.", body:`<h4>Les 10 mesures</h4><ul><li>Discipline budgétaire stricte</li><li>Libéralisation des importations</li><li>Libéralisation des investissements étrangers</li><li>Privatisation des entreprises publiques</li><li>Dérégulation des marchés</li><li>Droits de propriété</li>...</ul><h4>Rejet</h4><p>À partir des années 1990, crises financières au Mexique, en Asie et en Russie discréditent le consensus. La Chine, qui n'a pas suivi ces préconisations, connaît une croissance spectaculaire.</p>`},
+  {icon:"💰", name:"Financiarisation", def:"Régime économique où les profits proviennent principalement de la finance plutôt que de la production. Rôle croissant des marchés financiers dans l'économie réelle.", body:`<h4>Définitions</h4><ul><li><strong>Krippner (2005)</strong> : régime d'accumulation où les profits viennent de la finance, pas du commerce ou de la production</li><li><strong>Epstein (2005)</strong> : rôle accru des motifs financiers, marchés financiers, acteurs et institutions financières</li></ul><h4>Manifestations</h4><ul><li>Investisseurs institutionnels (fonds de pension, ETF, hedge funds)</li><li>Titrisation et shadow banking</li><li>Marchandisation de la dette d'État (safe asset)</li><li>Politiques monétaires orientées vers les marchés financiers</li></ul>`},
+  {icon:"🔗", name:"Chaînes globales de valeur", def:"Désintégration verticale de la production à l'échelle mondiale : chaque étape de fabrication est localisée là où le coût/avantage est optimal.", body:`<h4>Mécanisme</h4><p>Une entreprise comme Apple conçoit en Californie, fait fabriquer les composants en Corée (Samsung), assemble en Chine (Foxconn), et vend mondialement. La valeur ajoutée est concentrée aux étapes de conception et de distribution.</p><h4>Implications</h4><ul><li>Augmentation des profits des entreprises en bout de chaîne</li><li>Pression sur les salaires dans les pays d'assemblage</li><li>China Shock : concurrence pour les emplois industriels occidentaux</li><li>Tensions géopolitiques autour des nœuds stratégiques (semi-conducteurs)</li></ul>`},
+  {icon:"🛡️", name:"Safe asset / actif sûr", def:"Actif très liquide considéré sans risque (typiquement la dette souveraine de certains États). Essentiel au fonctionnement du système financier mondial.", body:`<h4>Pourquoi la dette d'État ?</h4><ul><li>L'État peut lever des taxes et ne fait pas faillite (en théorie)</li><li>Résiste aux événements systémiques</li><li>Noté AAA par les agences de notation</li></ul><h4>Rôle systémique</h4><ul><li>Collatéral dans les marchés de repos (shadow banking)</li><li>Réserves des banques centrales et fonds souverains</li><li>La dette américaine (Treasuries) est le safe asset par excellence</li><li>Tension actuelle : vente de Treasuries dans la guerre commerciale Trump = déstabilisation</li></ul>`},
+  {icon:"🔋", name:"Géoéconomie de l'énergie", def:"L'énergie comme levier de puissance géopolitique : qui contrôle la production, les infrastructures de transport et les technologies de transition détermine les rapports de force.", body:`<h4>Dimensions</h4><ul><li><strong>Pétrole</strong> : OPEP, prix en dollars (dollar-pétro), retour des US comme 1er producteur (schiste)</li><li><strong>Gaz</strong> : gazoduc vs GNL — la flexibilité du GNL réduit la dépendance</li><li><strong>Renouvelables</strong> : métaux rares (lithium, terres rares) créent de nouvelles dépendances</li></ul><h4>Enjeux contemporains</h4><ul><li>RePlowerEU : diversification post-Ukraine</li><li>Chine : leader dans les technologies de transition</li><li>«Extractivisme vert» : vers de nouvelles dépendances Sud-Nord</li></ul>`},
+  {icon:"🪙", name:"Monnaie de réserve internationale", def:"Monnaie utilisée massivement dans les échanges et réserves mondiaux. Depuis 1945, c'est le dollar américain — un «privilège exorbitant» (de Gaulle).", body:`<h4>Fonctions d'une monnaie internationale</h4><ul><li>Moyen d'échange : facilite les transactions commerciales</li><li>Unité de compte : facturation en dollars bien au-delà des échanges US</li><li>Réserve de valeur : banques centrales détiennent des Treasuries</li></ul><h4>Hégémonie du dollar</h4><ul><li>La Fed comme prêteur en dernier ressort international (swap lines)</li><li>Lié à l'accumulation de profits des entreprises US et aux brevets</li><li>Concurrence limitée du Renminbi (contrôle des capitaux)</li><li>Rôle croissant de l'euro ? Fragmentation du SMI ?</li></ul>`},
+  {icon:"⚡", name:"Sellers' inflation (Weber et al. 2025)", def:"Inflation causée par des producteurs ayant du pouvoir de marché qui répercutent les hausses de coûts sur les consommateurs sans perdre de parts de marché.", body:`<h4>Contexte</h4><p>Théorisée par Isabella Weber pour analyser l'inflation post-Covid et post-guerre en Ukraine. Les entreprises énergétiques et agroalimentaires utilisent les chocs de coûts comme prétexte pour élargir leurs marges.</p><h4>Différence avec l'inflation classique</h4><ul><li>L'inflation classique = excès de demande (trop d'argent qui court après trop peu de biens)</li><li>Sellers' inflation = choc d'offre exploité par des firmes avec pouvoir de marché</li><li>Risque de second round effects : hausses de salaires, spirale prix-salaires (limitée selon Alvarez 2022)</li></ul>`},
+  {icon:"🔬", name:"Shadow banking", def:"Activités bancaires conduites hors du bilan et hors régulation, par des entités spécialisées (SPV, SIV) créées par les banques. Repose sur la titrisation et les marchés de repos.", body:`<h4>Mécanisme</h4><p>Les banques créent des véhicules hors bilan (Special Purpose Vehicles) qui émettent des titres adossés à des créances (prêts hypothécaires, ABS). Ces titres sont vendus aux investisseurs institutionnels.</p><h4>Marché des repos</h4><ul><li>Repos = prêts à court terme avec collatéral (souvent de la dette souveraine)</li><li>Mark-to-market et margin calls : sources de pro-cyclicité</li><li>Participation des non-banques (fonds de pension, assurances)</li></ul><h4>Risques systémiques</h4><ul><li>Crise de 2008 : effondrement du shadow banking (subprimes)</li><li>Difficile à réguler car hors bilan</li></ul>`},
+  {icon:"🌱", name:"Welfare State / État providence", def:"Système dans lequel l'État prend en charge la protection sociale des citoyens : santé, retraites, chômage, éducation. Émergence après 1945.", body:`<h4>Trois mondes (Esping-Andersen 2007)</h4><ul><li><strong>Libéral</strong> (US, UK) : ciblé sur les plus pauvres, financement par impôts bas + assurance privée</li><li><strong>Corporatiste</strong> (Allemagne, France) : droits liés au statut professionnel, cotisations sociales</li><li><strong>Social-démocrate</strong> (Scandinavie) : accès universel, impôts élevés, réduit activement les inégalités</li></ul><h4>Contexte d'émergence</h4><ul><li>Rapport Beveridge (1942) au Royaume-Uni</li><li>Programme du CNR (1944) en France</li><li>Employment Act (1946) aux États-Unis</li><li>Pression de la Guerre froide : montrer la supériorité du capitalisme</li></ul>`},
+];
+
+const connectionsData = [
+  {title:"Crises → réformes du SMI", color:"var(--rust)", links:[
+    {from:"Grande Dépression (1929)", to:"Accords de Bretton Woods (1944)", why:"La dépression, amplifiée par l'étalon-or et les replis protectionnistes, convainc les Alliés de construire un système monétaire stable avec contrôle des capitaux."},
+    {from:"Fin de Bretton Woods (1971)", to:"Consensus de Washington (1980s)", why:"La libéralisation financière qui s'ensuit transforme le FMI d'institution de stabilisation en promoteur de la déréglementation mondiale."},
+    {from:"Guerre commerciale Trump (2025)", to:"Dé-dollarisation / fragmentation du SMI", why:"La weaponisation du dollar érode la confiance internationale et pousse certains pays à chercher des alternatives (euro, Renminbi, CIPS)."},
+  ]},
+  {title:"Politique → Économie", color:"var(--teal)", links:[
+    {from:"Guerre froide", to:"Plan Marshall + Welfare State", why:"La pression communiste pousse les États-Unis à financer la reconstruction européenne et incite les gouvernements à améliorer les conditions de vie."},
+    {from:"Dissolution de l'URSS (1991)", to:"Consensus de Washington en Russie", why:"La 'thérapie de choc' imposée par le FMI conduit à la capture des actifs publics par les oligarques et à la crise de 1998."},
+    {from:"Guerre en Ukraine (2022)", to:"Crise énergétique + RePlowerEU", why:"La dépendance européenne au gaz russe, construite depuis les années 1980, se révèle un levier géopolitique majeur."},
+  ]},
+  {title:"Inégalités & Développement", color:"var(--purple)", links:[
+    {from:"Colonialisme (XIXe s.)", to:"Inégalités Nord-Sud contemporaines", why:"Les structures coloniales d'extraction créent une division internationale du travail qui perpétue les écarts de développement."},
+    {from:"Consensus de Washington", to:"Rejet et émergence du Sud global", why:"L'échec des ajustements structurels renforce la souveraineté économique des pays du Sud (Chine, BRICS) et leur quête de financements alternatifs."},
+    {from:"Chaînes globales de valeur", to:"Courbe en éléphant de Milanovic", why:"La mondialisation bénéficie aux classes moyennes des pays émergents et au top 1%, mais stagne pour les classes populaires occidentales."},
+  ]},
+  {title:"Énergie & Géopolitique", color:"var(--gold)", links:[
+    {from:"Chocs pétroliers (1973/1979)", to:"Stagflation + révolution néolibérale", why:"Les chocs invalidant le modèle keynésien et ouvrent la voie au monétarisme et à la dérégulation financière des années 1980."},
+    {from:"Transition énergétique", to:"Extractivisme vert & nouvelles dépendances", why:"Les métaux rares (lithium, terres rares) nécessaires aux batteries et panneaux solaires créent de nouvelles concentrations géopolitiques (Chine, DRC)."},
+    {from:"Petrostate russe (Poutine)", to:"Dépendance gazière européenne", why:"La renationalisation des actifs énergétiques russes et le développement des gazoducs transforment l'énergie en outil de pression géopolitique."},
+  ]},
+];
+
+const quizData = [
+  {q:"Selon le triangle d'incompatibilité de Mundell, quel exemple illustre l'option (a) : taux de change fixe + politique monétaire indépendante + contrôle des capitaux ?", opts:["L'étalon-or","Le système de Bretton Woods","La zone euro","Le SMI actuel après 1973"], ans:1, expl:"Bretton Woods combine taux fixes arrimés au dollar, autonomie des politiques macroéconomiques nationales et contrôle des capitaux. C'est l'exemple-type de l'option (a)."},
+  {q:"Que désigne le concept de «libéralisme intégré» selon Ruggie (1982) ?", opts:["Un régime de libre-échange total sans entraves","Une troisième voie entre laissez-faire et protectionnisme, avec liberté des échanges de biens mais contrôle des capitaux","La politique économique de l'UE actuelle","Un synonyme du consensus de Washington"], ans:1, expl:"Le libéralisme intégré de Ruggie désigne le compromis de Bretton Woods : libre-échange des biens + contrôle des flux de capitaux pour préserver l'autonomie des politiques macroéconomiques nationales."},
+  {q:"La stagflation des années 1970 est théoriquement surprenante car elle invalide :", opts:["Le triangle de Mundell","La courbe de Phillips","La loi de l'offre et de la demande","La théorie quantitative de la monnaie"], ans:1, expl:"La courbe de Phillips supposait un arbitrage stable entre inflation et chômage : plus de chômage → moins d'inflation. La stagflation montre que les deux peuvent augmenter simultanément, invalidant cet outil de politique keynésienne."},
+  {q:"Quel était le double objectif du Plan Marshall (1947) ?", opts:["Créer l'OTAN et reconstruire l'Allemagne","Endiguer le communisme en Europe et créer des marchés pour les exportations américaines","Financer la Banque mondiale et le FMI","Remplacer l'étalon-or par le dollar"], ans:1, expl:"Le Plan Marshall avait un motif politique (contenir l'influence communiste dans l'Europe dévastée) et un motif économique (stimuler les exportations US et créer de nouveaux débouchés)."},
+  {q:"Le «Consensus de Washington» est avant tout associé à :", opts:["La création du G7","Des politiques de libéralisation et dérégulation imposées aux pays en développement par le FMI et la Banque mondiale","Un accord commercial entre les États-Unis et l'Amérique latine","La politique monétaire de la Fed dans les années 1990"], ans:1, expl:"Le Consensus de Washington désigne l'ensemble de mesures (privatisation, libéralisation, dérégulation) promu par les institutions de Bretton Woods à partir des années 1980 comme conditions d'obtention de prêts."},
+  {q:"Que mesure la «courbe en éléphant» de Milanovic (2016) ?", opts:["La production de pétrole mondiale depuis 1970","La distribution des gains de la mondialisation entre les différents percentiles de revenu mondial","L'évolution de la dette publique dans les pays développés","La répartition des émissions de CO2 par pays"], ans:1, expl:"La courbe en éléphant montre que les 50% plus pauvres du monde et le top 1% ont vu leurs revenus fortement augmenter depuis 1980, tandis que les classes moyennes des pays développés ont stagné — d'où la forme de trompe d'éléphant."},
+  {q:"En quoi consiste le «shadow banking» ?", opts:["Des pratiques bancaires illégales menées dans l'ombre","Des activités bancaires hors bilan, menées par des SPV/SIV, peu régulées, reposant sur la titrisation et les marchés de repos","Des banques offshore dans des paradis fiscaux","La politique de crédit des banques centrales"], ans:1, expl:"Le shadow banking regroupe les activités financières menées hors du bilan bancaire via des entités spécialisées (SPV, SIV). Il repose sur la titrisation de créances et les marchés de repos, avec peu de régulation."},
+  {q:"Quel est l'enjeu géopolitique central de la «Chip War» ?", opts:["Le contrôle des réserves de lithium","La lutte stratégique autour des semi-conducteurs, essentiels à l'économie numérique et militaire","La domination du marché des téléphones mobiles","Le contrôle des réseaux de fibre optique sous-marins"], ans:1, expl:"La Chip War désigne la lutte entre États-Unis et Chine pour le contrôle de la chaîne de valeur des semi-conducteurs : conception (US : NVIDIA, AMD), fabrication (Taïwan : TSMC), assemblage (Chine). Les US ont imposé des restrictions d'exportation à partir de 2022."},
+  {q:"Selon les «trois mondes de l'État-providence» d'Esping-Andersen, quel modèle est associé à la Scandinavie ?", opts:["Le modèle libéral (accès ciblé, impôts bas)","Le modèle corporatiste (droits liés au statut professionnel)","Le modèle social-démocrate (accès universel, impôts élevés, réduction active des inégalités)","Le modèle néolibéral (privatisation de la protection sociale)"], ans:2, expl:"Le modèle social-démocrate scandinave se caractérise par un accès universel à la protection sociale, un financement par impôts élevés et une réduction active des inégalités. Il s'oppose au modèle libéral (US/UK) et corporatiste (Allemagne/France)."},
+  {q:"La «sellers' inflation» (Weber et al. 2025) désigne :", opts:["L'inflation causée par une hausse des salaires","L'inflation résultant du pouvoir de marché d'entreprises qui répercutent les hausses de coûts sur les consommateurs sans perdre de clients","L'inflation importée via le taux de change","Une inflation de demande classique liée au stimulus budgétaire"], ans:1, expl:"La sellers' inflation théorisée par Isabella Weber décrit comment des entreprises avec du pouvoir de marché (énergie, engrais) profitent des chocs de coûts pour élargir leurs marges, en répercutant les hausses sur les consommateurs sans perdre de parts de marché."},
+];
+
+// ===================== INIT =====================
+let currentTab = 'timeline';
+let currentQ = 0;
+let score = 0;
+let answered = false;
+
+function showTab(tab) {
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  const btns = Array.from(document.querySelectorAll('.nav-btn'));
+  const tabMap = {timeline:0, parties:1, concepts:2, connexions:3, quiz:4};
+  btns[tabMap[tab]]?.classList.add('active');
+
+  document.getElementById('tab-timeline').style.display = tab === 'timeline' ? 'block' : 'none';
+  document.getElementById('tab-parties').style.display = tab === 'parties' ? 'block' : 'none';
+  document.getElementById('tab-concepts').style.display = tab === 'concepts' ? 'block' : 'none';
+  document.getElementById('tab-connexions').style.display = tab === 'connexions' ? 'block' : 'none';
+  document.getElementById('tab-quiz').style.display = tab === 'quiz' ? 'block' : 'none';
+
+  currentTab = tab;
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function scrollToPartie(num) {
+  setTimeout(() => {
+    const el = document.getElementById('partie-' + num);
+    if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  }, 100);
+}
+
+// Build timeline
+function buildTimeline() {
+  const c = document.getElementById('timeline-container');
+  const eraColors = {I:'var(--gold)', II:'var(--rust)', III:'#8b3a3a', IV:'var(--teal)', V:'var(--slate)', VI:'var(--purple)'};
+  tlData.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = `tl-item era-${item.era}`;
+    div.style.setProperty('--era-c', eraColors[item.era]);
+    div.innerHTML = `
+      <span class="tl-tag">Partie ${item.era} · ${item.tag}</span>
+      <p class="tl-date">${item.date}</p>
+      <p class="tl-title">${item.title}</p>
+      <p class="tl-desc">${item.desc}</p>`;
+    div.onclick = () => openModal(null, item, eraColors[item.era]);
+    c.appendChild(div);
+  });
+}
+
+// Build concepts
+function buildConcepts() {
+  const g = document.getElementById('concepts-grid');
+  conceptsData.forEach(c => {
+    const div = document.createElement('div');
+    div.className = 'concept-card';
+    div.innerHTML = `<div class="concept-icon">${c.icon}</div><p class="concept-name">${c.name}</p><p class="concept-def">${c.def}</p>`;
+    div.onclick = () => openConceptModal(c);
+    g.appendChild(div);
+  });
+}
+
+// Build connections
+function buildConnections() {
+  const g = document.getElementById('connections-grid');
+  connectionsData.forEach(conn => {
+    const div = document.createElement('div');
+    div.className = 'conn-card';
+    let linksHtml = conn.links.map(l => `
+      <div class="conn-link">
+        <span class="conn-arrow">→</span>
+        <p class="conn-text"><strong>${l.from}</strong> → <strong>${l.to}</strong><br>${l.why}</p>
+      </div>`).join('');
+    div.innerHTML = `<p class="conn-card-title" style="color:${conn.color}">${conn.title}</p>${linksHtml}`;
+    g.appendChild(div);
+  });
+}
+
+// MODAL
+const modals = {
+  cap: {tag:'Partie I', color:'var(--gold)', title:'Les origines du capitalisme marchand', body:`<h4>Grandes découvertes</h4><p>Les voyages de Colomb (1492) et Vasco de Gama ouvrent les routes maritimes vers l'Amérique et l'Asie. L'afflux de métaux précieux américains en Europe déclenche la «révolution des prix» et alimente l'accumulation du capital.</p><h4>Instruments du capitalisme marchand</h4><ul><li><strong>Compagnies à charte</strong> : VOC (1602), EIC — premières sociétés par actions avec responsabilité limitée</li><li><strong>Bourses</strong> : Amsterdam (1602), Londres — marchés de capitaux émergents</li><li><strong>Lettres de change et banques</strong> : Médici, Fugger — financement du commerce à distance</li></ul><h4>Mercantilisme</h4><p>Doctrine dominant le XVIIe-XVIIIe s. : la richesse d'un État s'accumule par l'excédent commercial et l'accumulation d'or. Justifie le protectionnisme et les colonies comme marchés captifs.</p>`},
+  adam: {tag:'Pensée économique', color:'var(--gold)', title:'Adam Smith et la naissance de l\'économie politique', body:`<h4>La Richesse des Nations (1776)</h4><p>Smith montre que la spécialisation et la division du travail (exemple de l'épingle) multiplient la productivité. Le marché, via la «main invisible», coordonne les intérêts individuels vers le bien collectif sans planification centrale.</p><h4>Critique du mercantilisme</h4><ul><li>La richesse n'est pas l'or, mais la production de biens et services</li><li>Le libre-échange bénéficie à tous par les avantages comparatifs (Ricardo)</li><li>Justification théorique de la libéralisation du XIXe siècle</li></ul>`},
+  west: {tag:'Géopolitique', color:'var(--gold)', title:'La paix de Westphalie et le système international', body:`<h4>Contexte</h4><p>La paix de Westphalie (1648) met fin à la guerre de Trente Ans (1618-1648), un des conflits les plus dévastateurs d'Europe. Elle consacre le principe de souveraineté nationale et de non-ingérence dans les affaires intérieures des États.</p><h4>Héritage durable</h4><ul><li>Fondement du droit international et des relations interétatiques</li><li>Équilibre des puissances comme principe d'organisation internationale</li><li>Tension permanente avec les dynamiques économiques d'intégration (mondialisation)</li></ul>`},
+  ri: {tag:'Partie II', color:'var(--rust)', title:'Révolution industrielle et hégémonie britannique', body:`<h4>La révolution industrielle</h4><p>Née en Angleterre dans la seconde moitié du XVIIIe s., la révolution industrielle combine : machine à vapeur, charbon, textile mécanisé, sidérurgie. Elle transforme radicalement les modes de production et déclenche l'urbanisation.</p><h4>Pax Britannica</h4><ul><li>Libre-échange imposé via la marine royale</li><li>Étalon-or : sterling comme monnaie de réserve mondiale</li><li>Corn Laws abolies (1846) : modèle de libre-échange</li><li>Congrès de Vienne (1815) : équilibre des puissances</li></ul>`},
+  col: {tag:'Partie II', color:'var(--rust)', title:'Colonialisme et division internationale du travail', body:`<h4>La course aux colonies</h4><p>La conférence de Berlin (1884-1885) organise le partage de l'Afrique entre 14 puissances européennes. En 1914, l'Europe contrôle 80% du globe.</p><h4>Économie coloniale</h4><ul><li>Extraction de matières premières et production de cultures d'exportation</li><li>Marchés captifs pour les produits manufacturés des métropoles</li><li>Travail forcé et perturbation des économies locales</li><li>Structures d'inégalités Nord-Sud durables jusqu'à aujourd'hui</li></ul>`},
+  marx: {tag:'Pensée économique', color:'var(--rust)', title:'Marx et la critique du capitalisme industriel', body:`<h4>L'apport théorique</h4><p>Marx analyse le capitalisme comme un système fondé sur l'extraction de la plus-value : les capitalistes s'approprient la différence entre la valeur produite par les travailleurs et le salaire versé.</p><h4>Contradictions du capitalisme</h4><ul><li>Tendance à la surproduction et aux crises cycliques</li><li>Concentration du capital entre de moins en moins de mains</li><li>Paupérisation relative du prolétariat</li><li>Lutte des classes comme moteur de l'histoire</li></ul><h4>Pertinence contemporaine</h4><p>Les concepts de Marx restent utiles pour analyser les inégalités croissantes de la mondialisation financiarisée.</p>`},
+  ww1: {tag:'Partie III', color:'#8b3a3a', title:'Première Guerre mondiale et ses conséquences', body:`<h4>Causes</h4><p>Concurrence impérialiste entre puissances européennes pour les colonies et marchés, nationalisme exacerbé, système d'alliances, course aux armements.</p><h4>Conséquences économiques</h4><ul><li>Abandon de l'étalon-or pour financer la guerre (inflation)</li><li>Traité de Versailles (1919) : réparations de 132 milliards de marks-or imposées à l'Allemagne</li><li>Hyperinflation allemande (1923) : destruction de l'épargne, instabilité politique</li><li>Instabilité financière internationale des années 1920</li></ul>`},
+  dep: {tag:'Partie III', color:'#8b3a3a', title:'Grande Dépression et naissance du keynésianisme', body:`<h4>Mécanisme de propagation</h4><p>Le krach de Wall Street (oct. 1929) déclenche une crise bancaire. L'étalon-or propage la dépression mondialement : les pays ne peuvent pas dévaluer ni stimuler leur économie. Les pays qui abandonnent l'or récupèrent plus vite.</p><h4>Keynes (1936)</h4><ul><li><em>Théorie générale de l'emploi, de l'intérêt et de la monnaie</em></li><li>L'économie peut rester en équilibre de sous-emploi</li><li>L'État doit stimuler la demande effective (dépenses publiques)</li><li>Le multiplicateur keynésien</li></ul><h4>Implications pour Bretton Woods</h4><p>La Grande Dépression convainc que la libre circulation des capitaux déstabilise les économies → contrôle des capitaux comme orthodoxe à Bretton Woods.</p>`},
+  ww2: {tag:'Partie III', color:'#8b3a3a', title:'Deuxième Guerre mondiale — bilan et conséquences', body:`<h4>Bilan humain</h4><p>Entre 37 et 44 millions de morts (3 à 4 fois plus que WW1). Destructions massives, notamment en URSS, Allemagne, Japon, France.</p><h4>Nouvelles frontières</h4><ul><li>Migrations forcées massives en Europe de l'Est</li><li>Expulsion de 12 millions d'Allemands</li><li>Division de l'Allemagne en 4 zones d'occupation</li><li>Conférence de Yalta : partage du monde entre US et URSS</li></ul><h4>Émergence de la superpuissance américaine</h4><ul><li>Seule économie industrielle non dévastée</li><li>Domination militaire (bombe atomique), économique et financière</li><li>Plan Marshall, Bretton Woods : architecture d'un ordre mondial centré sur le dollar</li></ul>`},
+  bw: {tag:'Partie IV', color:'var(--teal)', title:'Bretton Woods et le «libéralisme intégré»', body:`<h4>Les accords (juillet 1944)</h4><ul><li>44 nations alliées réunies au New Hampshire</li><li>Taux de change fixes arrimés au dollar, dollar convertible en or à 35$/once</li><li>Bande de fluctuation de ±1%</li><li>Création du FMI (stabilisation) et de la BIRD (développement)</li></ul><h4>Le triangle d'incompatibilité</h4><p>Bretton Woods choisit l'option (a) de Mundell : taux fixe + politique monétaire autonome + contrôle des capitaux. Cela permet aux États de mener des politiques keynésiennes de plein-emploi.</p><h4>La Guerre froide</h4><ul><li>Doctrine Truman (1947) : endiguement du communisme</li><li>Blocus de Berlin (1948), guerre de Corée (1950-53)</li><li>Pression US sur l'Europe pour s'unifier</li></ul>`},
+  tg: {tag:'Partie IV', color:'var(--teal)', title:'Les Trente Glorieuses — croissance et Welfare State', body:`<h4>Croissance exceptionnelle</h4><ul><li>PIB français ×3,7 entre 1945 et 1973</li><li>Japon : «boom Izanagi» et quarante glorieuses</li><li>Disparition quasi-totale des cycles économiques aux États-Unis</li></ul><h4>Facteurs explicatifs</h4><ul><li>Reconstruction → croissance extensive (plus de facteurs)</li><li>Baby-boom → main d'œuvre et demande</li><li>Double rattrapage : technologique (par rapport aux US) et infrastructurel</li><li>État keynésien : stabilisateurs automatiques, demande soutenue</li></ul><h4>L'État social</h4><ul><li>Rapport Beveridge (1942) : sécurité sociale britannique</li><li>Programme du CNR (1944) en France</li><li>Réduction rapide des inégalités : part du travail en hausse</li></ul><h4>Limites écologiques</h4><p>Le Club de Rome (1968) et le rapport Meadows (1972) soulèvent les limites planétaires de ce modèle de croissance exponentielle.</p>`},
+  stag: {tag:'Partie V', color:'var(--slate)', title:'Stagflation — la crise du modèle keynésien', body:`<h4>Causes</h4><ol><li><strong>Nixon shock (1971)</strong> : fin de la convertibilité or-dollar, instabilité monétaire</li><li><strong>Choc pétrolier (1973)</strong> : OPEP embargo → prix ×4</li><li><strong>2e choc pétrolier (1979)</strong> : Révolution iranienne → prix ×2</li><li><strong>Fin du rattrapage</strong> : Europe et Japon ont rattrapé les US</li><li><strong>Crise du fordisme</strong> : rigidités, saturation des marchés, pression salariale</li></ol><h4>La stagflation défie Keynes</h4><p>La courbe de Phillips supposait un arbitrage inflation/chômage. La stagflation invalide cet outil : les remèdes keynésiens (relance budgétaire) aggravent l'inflation sans réduire le chômage.</p><h4>Réponse néolibérale</h4><ul><li>Friedman et le monétarisme : contrôler la masse monétaire</li><li>Volcker (Fed) : taux directeur à 20% en 1979-81</li><li>Thatcher/Reagan : dérégulation, affaiblissement des syndicats, privatisations</li></ul>`},
+  cw: {tag:'Partie VI', color:'var(--purple)', title:'Impérialisme économique et émergence du Sud global', body:`<h4>Consensus de Washington</h4><p>À partir des années 1980, le FMI et la Banque mondiale conditionnent leurs prêts à des «ajustements structurels» : discipline budgétaire, privatisations, libéralisation. Résultat : crises financières (Mexique 1994, Asie 1997, Russie 1998).</p><h4>Émergence de la Chine</h4><ul><li>Libéralisation sous Deng Xiaoping (1980s) : apprentissage des «Tigres» asiatiques</li><li>Afflux d'IDE américains à partir de 1990 (faible coût du travail)</li><li>Adhésion à l'OMC (2001) : intégration aux chaînes globales de valeur</li><li>Mais maintien du contrôle des capitaux et régulation financière</li><li>Investissement technologique massif (5G, semi-conducteurs)</li></ul><h4>Russie</h4><ul><li>Dissolution URSS (1991) → thérapie de choc → oligarques</li><li>Crise de 1998 : défaut souverain, effondrement du rouble</li><li>Poutine : renationalisation des actifs énergétiques → petrostate</li></ul>`},
+  fin: {tag:'Partie VI', color:'var(--purple)', title:'La financiarisation de l\'économie mondiale', body:`<h4>Définition</h4><p>La financiarisation désigne un régime économique où les profits proviennent principalement de la finance plutôt que de la production. Les marchés financiers, acteurs et institutions financières jouent un rôle croissant dans l'économie réelle.</p><h4>Nouveaux acteurs</h4><ul><li><strong>Investisseurs institutionnels</strong> : fonds de pension, compagnies d'assurances, fonds souverains</li><li><strong>Asset managers</strong> : BlackRock, Vanguard — fonds indiciels (ETF), hedge funds</li><li><strong>Agences de notation</strong> : S&P, Moody's, Fitch</li></ul><h4>Marchandisation de la dette d'État</h4><ul><li>Les obligations souveraines comme «actifs sûrs» essentiels au shadow banking</li><li>Primary dealers, mise aux enchères, concurrence entre États</li><li>Influence des agences de notation sur la politique budgétaire</li></ul><h4>Shadow banking</h4><ul><li>Titrisation (ABS, MBS) via SPV/SIV hors bilan</li><li>Marchés de repos : prêts à court terme avec collatéral</li><li>Mark-to-market et margin calls : pro-cyclicité</li></ul>`},
+  ener: {tag:'Partie VI', color:'var(--purple)', title:'Géoéconomie de l\'énergie', body:`<h4>Pétrole</h4><ul><li>Dérégulation et financiarisation des marchés pétroliers depuis les années 1980</li><li>Capitalisme d'État : Saudi Aramco, Rosneft, Sinopec</li><li>Révolution du schiste : US redevient 1er producteur mondial (2015)</li><li>Fonds souverains : Norvège (GPFG), Vision 2030 de l'Arabie Saoudite</li></ul><h4>Gaz et dépendance européenne</h4><ul><li>Gazoduc (moins flexible) vs GNL (plus flexible mais infrastructure lourde)</li><li>Dépendance européenne au gaz russe construite depuis les années 1980</li><li>Guerre en Ukraine (2022) → RePlowerEU : fin des imports russes avant 2027</li><li>Remplacement : GNL américain/norvégien + accélération transition</li></ul><h4>Transition énergétique et métaux rares</h4><ul><li>Lithium (batteries), terres rares (éoliennes), cobalt (RDC)</li><li>Chine : leadership dans l'extraction et le raffinage des terres rares</li><li>Risque d'«extractivisme vert» : nouvelles dépendances géopolitiques</li></ul>`},
+  iran: {tag:'Partie VI', color:'var(--purple)', title:'La guerre en Iran et ses conséquences', body:`<h4>Détroit d'Ormuz</h4><p>Passage stratégique par lequel transitent environ 20% de la production mondiale de pétrole. Sa fermeture retire 11 millions de barils/jour du marché mondial.</p><h4>Risque de stagflation</h4><ul><li>Explosion des prix de l'énergie, des engrais et de l'aluminium</li><li>Chocs multiples (comme les années 1970) mais avec des chaînes de valeur plus intégrées</li><li>Sellers' inflation (Weber 2025) : les producteurs avec pouvoir de marché élargissent leurs marges</li><li>Anticipation d'inflation → hausse des taux → risque de récession</li></ul><h4>Effets distributifs</h4><ul><li>Asie et Afrique : plus vulnérables car plus dépendantes des importations d'engrais du Golfe</li><li>Intra-pays : les chocs énergétiques impactent davantage les ménages pauvres</li><li>Russie : bénéficiaire géopolitique de la tension au Moyen-Orient</li></ul>`},
+  heg: {tag:'Partie VI', color:'var(--purple)', title:'L\'hégémonie contestée des États-Unis', body:`<h4>China Shock et désindustrialisation</h4><p>L'adhésion de la Chine à l'OMC (2001) provoque une vague d'importations à bas coût qui ferme des usines et détruit des emplois industriels dans les régions déjà fragilisées d'Europe et des États-Unis (Autor et al. 2021).</p><h4>Chip War</h4><ul><li>Semi-conducteurs : technologie-clé de l'IA, des armes, des voitures électriques</li><li>TSMC (Taïwan) fabrique 90% des puces les plus avancées</li><li>Restrictions américaines sur les exportations de machines vers la Chine</li><li>CHIPS Act : relocalisation de la fabrication aux États-Unis</li></ul><h4>Guerre commerciale Trump 2.0</h4><ul><li>"Liberation Day" (2 avril 2025) : tarifs généralisés</li><li>Réponse chinoise : tarifs à 125% sur les importations US</li><li>Commerce US-Chine : 22% (2018) → 4% début 2026</li><li>Tarifs jugés illégaux par la Cour Suprême (fév. 2026)</li></ul><h4>Dé-dollarisation ?</h4><ul><li>Vente de Treasuries → hausse des taux → fragilisation du safe asset</li><li>Concurrence limitée du Renminbi (contrôle des capitaux chinois)</li><li>Euro : vers un rôle de stabilisation ? Fragmentation du SMI ?</li></ul>`},
+};
+
+function openModal(key, tlItem, color) {
+  const overlay = document.getElementById('modal-overlay');
+  const tag = document.getElementById('modal-tag');
+  const title = document.getElementById('modal-title');
+  const body = document.getElementById('modal-body');
+
+  let data;
+  if (tlItem) {
+    data = {tag:`Partie ${tlItem.era} · ${tlItem.tag}`, color: color||'var(--ink)', title: tlItem.title, body: tlItem.body || tlItem.desc};
+  } else {
+    data = modals[key];
+    if (!data) return;
+  }
+
+  tag.textContent = data.tag;
+  tag.style.background = (data.color||'var(--ink)').replace('var','').replace('(','').replace(')','');
+  tag.style.background = 'color-mix(in srgb, '+data.color+' 15%, transparent)';
+  tag.style.color = data.color;
+  title.textContent = data.title;
+  body.innerHTML = data.body;
+  overlay.classList.add('open');
+}
+
+function openConceptModal(c) {
+  const overlay = document.getElementById('modal-overlay');
+  document.getElementById('modal-tag').textContent = 'Concept clé';
+  document.getElementById('modal-tag').style.background = 'rgba(201,150,42,0.15)';
+  document.getElementById('modal-tag').style.color = 'var(--gold)';
+  document.getElementById('modal-title').textContent = c.icon + ' ' + c.name;
+  document.getElementById('modal-body').innerHTML = '<p style="font-size:0.9rem;color:#333;margin-bottom:1rem">' + c.def + '</p>' + (c.body || '');
+  overlay.classList.add('open');
+}
+
+function closeModal() { document.getElementById('modal-overlay').classList.remove('open'); }
+function closeModalIfBg(e) { if (e.target.id === 'modal-overlay') closeModal(); }
+
+// QUIZ
+function buildQuiz() {
+  loadQuestion();
+}
+
+function loadQuestion() {
+  if (currentQ >= quizData.length) { showScore(); return; }
+  const q = quizData[currentQ];
+  document.getElementById('q-text').textContent = q.q;
+  document.getElementById('q-progress').textContent = `Question ${currentQ+1} / ${quizData.length}`;
+  const opts = document.getElementById('q-opts');
+  opts.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-opt';
+    btn.textContent = opt;
+    btn.onclick = () => answer(i, btn);
+    opts.appendChild(btn);
+  });
+  document.getElementById('q-feedback').className = 'quiz-feedback';
+  document.getElementById('q-feedback').textContent = '';
+  document.getElementById('q-next').disabled = true;
+  answered = false;
+}
+
+function answer(i, btn) {
+  if (answered) return;
+  answered = true;
+  const q = quizData[currentQ];
+  const allBtns = document.querySelectorAll('.quiz-opt');
+  allBtns.forEach((b, idx) => {
+    if (idx === q.ans) b.classList.add('correct');
+    else if (idx === i && i !== q.ans) b.classList.add('wrong');
+    b.onclick = null;
+  });
+  const fb = document.getElementById('q-feedback');
+  if (i === q.ans) {
+    score++;
+    fb.textContent = '✓ Correct ! ' + q.expl;
+    fb.className = 'quiz-feedback show ok';
+  } else {
+    fb.textContent = '✗ ' + q.expl;
+    fb.className = 'quiz-feedback show ko';
+  }
+  document.getElementById('q-next').disabled = false;
+}
+
+function nextQ() {
+  currentQ++;
+  loadQuestion();
+}
+
+function showScore() {
+  document.getElementById('quiz-main').style.display = 'none';
+  const sc = document.getElementById('quiz-score');
+  sc.classList.add('show');
+  const pct = Math.round(score/quizData.length*100);
+  document.getElementById('score-num').textContent = score + '/' + quizData.length;
+  let label = pct >= 80 ? '🎉 Excellent ! Vous maîtrisez bien le cours.' :
+              pct >= 60 ? '👍 Bien ! Quelques révisions supplémentaires s\'imposent.' :
+              '📖 À retravailler — relisez les parties où vous avez hésité.';
+  document.getElementById('score-label').textContent = label;
+}
+
+function restartQuiz() {
+  currentQ = 0; score = 0; answered = false;
+  document.getElementById('quiz-main').style.display = 'block';
+  document.getElementById('quiz-score').classList.remove('show');
+  loadQuestion();
+}
+
+// INIT
+document.addEventListener('DOMContentLoaded', () => {
+  buildTimeline();
+  buildConcepts();
+  buildConnections();
+  buildQuiz();
+  // show/hide tabs
+  showTab('timeline');
+});
+</script>
+</body>
+</html>
